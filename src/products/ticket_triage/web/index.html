@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket triage</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="triage.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="home" href="/" aria-label="All products">◂</a><strong>Ticket triage</strong>
+  <nav aria-label="Main"><a href="#runs">Runs</a></nav>
+  <div class="who" id="who"></div>
+</header>
+<p id="message" role="status" aria-live="polite"></p>
+<main id="runs-view" class="page" hidden>
+  <h1>Put urgent tickets first</h1>
+  <p>Export your open tickets as CSV with the columns <b>id</b> and <b>subject</b> or <b>body</b>. Tickets with a sign of trouble are ranked high and marked “not sure”, so that a person looks at them. The rules know English phrases only and can still miss an urgent ticket, so look through the lower ones too.</p>
+  <form id="upload" class="stack">
+    <label>CSV file <input name="file" type="file" accept=".csv,text/csv" required></label>
+    <label>Name <input name="name" maxlength="100" placeholder="Monday morning"></label>
+    <div class="row"><button class="main">Rank tickets</button><button id="example" type="button">Try example tickets</button></div>
+  </form>
+  <h2>Earlier runs</h2>
+  <div class="scroll"><table><thead><tr><th scope="col">Run</th><th scope="col">Tickets</th><th scope="col">Status</th><th scope="col">Added</th></tr></thead><tbody id="run-list"></tbody></table></div>
+  <div class="row"><button id="older" type="button" hidden>Show older</button></div>
+</main>
+<main id="run-view" class="page" hidden>
+  <div id="summary"></div>
+  <div id="queue-part" hidden>
+    <label class="filter">Show <select id="filter"><option value="">All tickets</option><option value="unsure=true">Not sure, needs a person</option><option value="urgency=critical">Critical</option><option value="urgency=high">High</option><option value="urgency=normal">Normal</option><option value="urgency=low">Low</option></select></label>
+    <button id="reorder" type="button" hidden>Show the new order</button>
+    <ol id="queue"></ol>
+    <div class="row"><button id="more" type="button" hidden>Show more</button></div>
+    <section class="block"><h2>How often is it right?</h2><p>Compares the ranking with your decisions and with the labels in your CSV (columns urgency, category, sentiment).</p>
+      <button id="evaluate" type="button">Measure</button><div id="evaluation"></div></section>
+  </div>
+</main>
+</body>
+</html>
