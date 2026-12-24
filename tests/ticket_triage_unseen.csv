@@ -1,0 +1,35 @@
+id,subject,body,urgency
+U-01,Nothing loads,"Since the maintenance last night no page loads for any of us. We have a shop to run.",critical
+U-02,Orders not coming through,"Customers tell us they paid but we see no new orders in the admin since Friday.",critical
+U-03,Wrong person on my policy,"The PDF I downloaded has the name and birth date of somebody I do not know.",critical
+U-04,Invoice paid to the wrong account,"We got a mail from you with new bank details and paid 12,000 to it. Was that really you?",critical
+U-05,Adapter gets very hot,"The adapter gets so hot that the table has a brown mark now. My kids play there.",critical
+U-06,Two-factor codes,"I keep getting login codes that I never asked for, five of them in the last ten minutes.",critical
+U-07,Backup,"I tried to restore last week's backup and the file is damaged. There is no other copy.",critical
+U-08,Card declined at the till,"Your card reader declines every card and there is a queue out of the door.",critical
+U-09,Booking disappeared,"I land in two hours and the hotel says there is no booking under my name.",high
+U-10,Subscription,"I cancelled in March and you still took the money in April and May.",high
+U-11,Access for new colleague,"She starts tomorrow and has not got an invitation. Without it she cannot do anything.",high
+U-12,Medication box,"The pill box I ordered came with two compartments that do not close.",high
+U-13,Discount missing,"I paid the full price although your email promised 30 percent off. I want the difference back.",high
+U-14,Report for the auditor,"The auditor sits here and the annual report shows zeros in every column.",high
+U-15,Import,"The import stops at row 400 with an error and we go live on Monday.",high
+U-16,Exam,"My exam opens at noon and the page says my browser is not allowed.",high
+U-17,Password reset,"The reset email does not arrive. I tried it four times and looked in the spam folder.",high
+U-18,Delivery,"The driver left the parcel in the rain and the laptop in it is wet.",high
+U-19,Change of plan,"What happens to my data when I move to the smaller plan?",normal
+U-20,Invoice address,"Please put our new street address on the next invoice.",normal
+U-21,Tracking number,"Where do I find the tracking number of my order?",normal
+U-22,Export format,"Which date format does the export use?",normal
+U-23,Two languages,"Can I show the help page in French and in English?",normal
+U-24,Colour of the chair,"Is the oak on the photo the light one or the dark one?",normal
+U-25,Receipt,"I need a receipt for my tax return. How do I download it?",normal
+U-26,Second user,"How can I give my accountant access to the billing page?",normal
+U-27,Return label,"I would like to return the lamp. How do I get a label?",normal
+U-28,Mobile app,"Is there a way to use the app on a tablet?",normal
+U-29,Keyboard,"Please add a way to close a ticket with the keyboard.",low
+U-30,Icons,"The new icons look good, only the archive one is a bit small.",low
+U-31,Webinar,"Will there be another webinar this year? I liked the last one.",low
+U-32,Thank you,"Thanks so much for the quick answer yesterday, all good now.",low
+U-33,Idea,"A dark theme for the invoice page would be nice to have.",low
+U-34,Newsletter,"Just curious, who draws the pictures in your newsletter?",low
