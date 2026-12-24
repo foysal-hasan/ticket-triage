@@ -1,0 +1,25 @@
+id,subject,body,urgency,category,sentiment
+T-101,Dark mode?,"Just wondering if dark mode is planned. Would be nice to have for late shifts.",low,feature_request,neutral
+T-102,Checkout is down,"Our checkout is down since 9am and none of our customers can pay. We lose money every minute.",critical,bug,negative
+T-103,Invoice for March,"Hi, could you send me the invoice for March with our VAT number on it?",normal,billing,neutral
+T-104,Strange login from another country,"I got an alert about an unauthorized login and my password no longer works. I am really worried.",critical,account,negative
+T-105,Charged twice,"You charged me twice for the April subscription. Please refund one of them.",high,billing,neutral
+T-106,How do I export contacts?,"Where can I find the export button? The guide shows an older screen.",normal,how_to,neutral
+T-107,Parcel says delivered but it is not here,"Tracking says delivered yesterday. I checked with the neighbours and nothing arrived.",high,shipping,neutral
+T-108,THIS IS URGENT!!!,"URGENT!!! please change the colour of my profile picture frame, no rush though haha",low,how_to,neutral
+T-109,Love the new editor,"The new editor is fantastic, my team is so happy with it. No question, only wanted to say so.",low,other,positive
+T-110,Third email about my refund,"This is the third time I am writing and still no reply. Totally unacceptable.",high,billing,negative
+T-111,App crashes when opening a report,"The app crashes every time I open the weekly report. Restarting does not help.",normal,bug,neutral
+T-112,I can see another customer's orders,"When I open my order history I see another customer's name and address.",critical,bug,neutral
+T-113,Payroll run,"The export hangs at 90% and salaries for 60 people have to go out at 4pm today.",critical,bug,neutral
+T-114,Change email address,"I would like to change the email address on my account. Not urgent.",low,account,neutral
+T-115,Charger smells odd,"There is a burning smell from the charger when it is plugged in. I unplugged it.",critical,other,negative
+T-116,Locked out of my account,"I lost my phone and am locked out because of two-factor. Can you help me get back in?",high,account,neutral
+T-117,Delivery date,"When will my package arrive? The tracking page has not moved for two days.",normal,shipping,neutral
+T-118,Slow dashboard,"The dashboard has been slow this week. It takes about ten seconds to load.",normal,bug,neutral
+T-119,Chargeback,"If this payment is not returned by tomorrow I will open a chargeback with my bank. What a joke.",high,billing,negative
+T-120,Suggestion: keyboard shortcuts,"It would be great to have keyboard shortcuts for assigning tickets.",low,feature_request,neutral
+T-121,Great support,"Anna solved my issue in five minutes, thanks so much!",low,other,positive
+T-122,Our folder is empty,"We came in this morning and the shared folder is empty. Three years of client records.",critical,bug,neutral
+T-123,Is it possible to have two owners?,"Is it possible to give two people the owner role on one account?",normal,how_to,neutral
+T-124,Wrong size,"The jacket arrived but it is the wrong size. What are my options?",normal,shipping,neutral

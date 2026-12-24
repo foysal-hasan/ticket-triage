@@ -1,0 +1,36 @@
+{
+  "_note": "Illustrative starting rules, in English. 'floor' is a minimum that the AI cannot lower. Rules with 0 points do not prove urgency: they make the ticket unsure, and an unsure ticket is ranked high. 'cancels' names rules whose doubt the customer takes back.",
+  "thresholds": {"critical": 6, "high": 3, "normal": 0},
+  "urgency": [
+    {"id": "security", "points": 6, "floor": "critical", "patterns": ["hacked", "data breach", "unauthori[sz]ed (?:access|login|charge|transaction)s?", "someone else (?:is|has|was|logged)", "see (?:another|other) (?:customer|user|company)(?:'s|s'?)?", "compromised", "phishing"]},
+    {"id": "safety", "points": 6, "floor": "critical", "patterns": ["caught fire", "smoke coming", "electric shock", "injur(?:y|ed)", "burning smell"]},
+    {"id": "self-harm", "points": 6, "floor": "critical", "patterns": ["suicid\\w*", "kill myself", "hurt myself", "end my life"]},
+    {"id": "outage", "points": 6, "floor": "high", "patterns": ["(?:(?:web)?site|servers?|system|service|api|app|platform|checkout|everything) (?:is |are |has been |went |has gone )?(?:completely |totally |currently |still )?down", "outage", "nobody (?:can|is able)", "(?:all|none) of our (?:users|staff|team|customers)", "(?:whole|entire) (?:team|company|office)"]},
+    {"id": "data-loss", "points": 5, "floor": "high", "patterns": ["data (?:is |has been )?(?:lost|gone|missing|deleted)", "lost (?:all|my|our) (?:\\w+ )?(?:data|files|records|work)", "everything (?:is|has) (?:gone|disappeared)"]},
+    {"id": "legal-or-dispute", "points": 4, "floor": "high", "patterns": ["lawyer", "legal action", "solicitor", "chargeback", "gdpr"]},
+    {"id": "money", "points": 3, "patterns": ["charged (?:me |us )?(?:twice|two times|again)", "double.charged?", "duplicate (?:charge|payment)", "overcharged"]},
+    {"id": "blocked", "points": 3, "patterns": ["can(?:'?t|not| not) (?:log ?in|sign in|access|pay|check ?out|open)", "locked out", "stopped working", "blocking (?:us|me|our)", "unable to (?:log ?in|sign in|access|pay|use|open)"]},
+    {"id": "deadline", "points": 3, "patterns": ["urgent(?:ly)?", "asap", "immediately", "right now", "by (?:tonight|tomorrow|end of day|eod)", "deadline", "in (?:an|one|two|\\d+) hours?"]},
+    {"id": "repeat-contact", "points": 2, "patterns": ["(?:second|third|fourth|2nd|3rd|4th) (?:time|email|ticket|message)", "still (?:waiting|no (?:reply|response))", "no one (?:has )?(?:replied|responded)"]},
+    {"id": "no-rush", "points": -4, "cancels": ["deadline", "repeat-contact", "due-soon", "broken"], "patterns": ["no rush", "not urgent", "whenever you", "low priority"]},
+    {"id": "idea", "points": -4, "cancels": ["due-soon"], "patterns": ["just (?:wondering|curious)", "would be (?:nice|great) (?:if|to)", "feature (?:request|idea)", "suggestion"]},
+    {"id": "danger", "points": 0, "patterns": ["fire", "smok(?:e|ing)", "burn(?:t|ed|ing|s)?", "sparks?", "bleeding", "allergic", "hospital", "emergency", "dangerous", "threat(?:s|en(?:ed|ing)?)?"]},
+    {"id": "fraud", "points": 0, "patterns": ["stolen", "fraud(?:ulent)?", "scam(?:med)?", "suspicious", "password no longer works", "(?:did(?:n't| not)|never) (?:make|made|place|placed|authori[sz]ed?|request(?:ed)?|order(?:ed)?|change|changed|buy|bought) (?:this|that|the|it|any|my)", "logged in ?to (?:my|our)", "leaked", "(?:(?:different|wrong) (?:customer|user|person|company|client)|another (?:customer|company|client))(?:'s|s'?)?"]},
+    {"id": "gone", "points": 0, "patterns": ["(?:is|are|was|were) (?:now |all |completely )?(?:empty|gone|missing|blank)", "disappeared", "vanished", "wiped", "(?:nothing|never|not|hasn't|didn't) (?:has |yet )?(?:arrived?|received|here)", "never came"]},
+    {"id": "due-soon", "points": 0, "patterns": ["today", "tonight", "this (?:morning|afternoon|evening)", "at \\d{1,2}(?::\\d\\d)? ?(?:am|pm)", "(?:by|before|until) (?:noon|midnight|monday|tuesday|wednesday|thursday|friday|saturday|sunday)", "as soon as possible", "hurry"]},
+    {"id": "others-depend", "points": 0, "patterns": ["payroll", "salar(?:y|ies)", "wages", "patients?", "(?:our|all|many|several) (?:clients|customers|users|staff|students|employees)", "\\d+ (?:people|clients|customers|users|staff|students|employees)"]},
+    {"id": "broken", "points": 0, "patterns": ["hangs?", "stuck", "frozen", "freezes?", "crash(?:es|ed|ing)?", "broken", "not work(?:ing)?", "fail(?:s|ed|ing|ures?)?", "errors?", "(?:is|are|was|were|went|goes|been) (?:now |again |still )?down", "(?:doesn't|does not|don't|won't|will not) (?:work|load|open|start|let|send|save|sync)"]}
+  ],
+  "categories": {
+    "billing": ["invoice", "charged?", "refund", "payment", "card", "billing", "subscription", "price", "receipt", "vat", "chargeback"],
+    "account": ["log ?in", "sign in", "password", "account", "locked out", "two.factor", "2fa", "email address", "hacked", "unauthori[sz]ed login"],
+    "bug": ["error", "crash(?:es|ed|ing)?", "bug", "broken", "not working", "stopped working", "down", "outage", "fails?", "failed", "blank", "freezes?", "missing", "slow"],
+    "shipping": ["deliver(?:y|ed)", "parcel", "package", "tracking", "courier", "shipp(?:ed|ing)", "arrived?", "shipment"],
+    "feature_request": ["feature", "would be (?:nice|great)", "suggestion", "please add", "dark mode", "support for", "wish"],
+    "how_to": ["how (?:do|can|to|would)", "where (?:do|can|is)", "is (?:it|there) (?:possible|a way)", "wondering", "documentation", "guide", "(?:a|quick|small) question"]
+  },
+  "sentiment": {
+    "negative": ["angry", "furious", "unacceptable", "terrible", "awful", "ridiculous", "disappointed", "frustrat(?:ed|ing)", "worst", "useless", "annoy(?:ed|ing)", "fed up", "worried", "scared", "horrible", "waste", "joke"],
+    "positive": ["thanks so much", "love", "great", "amazing", "excellent", "brilliant", "happy", "perfect", "appreciate", "fantastic"]
+  }
+}
